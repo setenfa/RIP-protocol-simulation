@@ -8,12 +8,13 @@ public class RIPSimulator extends JFrame {
     private JTextArea logArea;
     private JButton updateButton;
     private JButton clearButton;
+    private TopologyPanel topologyPanel; // 新增拓扑面板
 
     public RIPSimulator() {
         topology = new NetworkTopology();
         initUI();
         setTitle("RIP协议仿真器");
-        setSize(800, 600);
+        setSize(1000, 800);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
     }
@@ -36,19 +37,29 @@ public class RIPSimulator extends JFrame {
         controlPanel.add(updateButton);
         controlPanel.add(clearButton);
 
-        // 中间显示区域
-        JPanel displayPanel = new JPanel(new GridLayout(1, 2));
+        // 创建分割面板
+        JSplitPane mainSplit = new JSplitPane(JSplitPane.VERTICAL_SPLIT);
+
+        // 顶部：拓扑图
+        topologyPanel = new TopologyPanel(topology);
+        mainSplit.setTopComponent(new JScrollPane(topologyPanel));
+
+        // 底部：信息面板
+        JPanel infoPanel = new JPanel(new GridLayout(1, 2));
 
         routingTableArea = new JTextArea();
         routingTableArea.setEditable(false);
-        displayPanel.add(new JScrollPane(routingTableArea));
+        infoPanel.add(new JScrollPane(routingTableArea));
 
         logArea = new JTextArea();
         logArea.setEditable(false);
-        displayPanel.add(new JScrollPane(logArea));
+        infoPanel.add(new JScrollPane(logArea));
+
+        mainSplit.setBottomComponent(infoPanel);
+        mainSplit.setDividerLocation(400); // 设置初始分割位置
 
         mainPanel.add(controlPanel, BorderLayout.NORTH);
-        mainPanel.add(displayPanel, BorderLayout.CENTER);
+        mainPanel.add(mainSplit, BorderLayout.CENTER);
 
         add(mainPanel);
 
@@ -73,6 +84,11 @@ public class RIPSimulator extends JFrame {
                 log.append(entry).append("\n");
             }
             logArea.setText(log.toString());
+
+            // 重绘拓扑图，突出显示选中的路由器
+            topologyPanel.setSelectedRouter(selectedRouter);
+            topologyPanel.repaint();
+
         }
     }
 
