@@ -18,6 +18,9 @@ public class NetworkTopology {
         Router r4 = new Router("R4");
         Router r5 = new Router("R5");
         Router r6 = new Router("R6");
+        Router r7 = new Router("R7");
+
+
 
         // 设置邻居关系
         r1.addNeighbor(r2);
@@ -47,6 +50,7 @@ public class NetworkTopology {
         routers.put(r4.getName(), r4);
         routers.put(r5.getName(), r5);
         routers.put(r6.getName(), r6);
+        routers.put(r7.getName(), r7);
     }
 
     // 启动RIP协议更新
